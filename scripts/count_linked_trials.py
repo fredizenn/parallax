@@ -26,14 +26,21 @@ import requests
 # --- Endpoints -------------------------------------------------------------
 CTGOV = "https://clinicaltrials.gov/api/v2/studies"                  # registry API v2
 IDCONV = "https://www.ncbi.nlm.nih.gov/pmc/utils/idconv/v1.0/"       # PMID -> PMCID
-OA = "https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi"             # is it Open Access?
+# The old OA Web Service (oa.fcgi) was retired in August 2026. E-utilities EFetch is
+# an NCBI-approved route for automated PMC retrieval: it returns the JATS XML, which
+# carries the article's licence and (only for reusable articles) the full-text <body>.
+EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 OPENFDA = "https://api.fda.gov/drug/label.json"                      # drug labels
 
 EMAIL = "Frederick.Boafo@stud.srh-university.de"   # NCBI asks callers to identify themselves
 TOOL = "parallax-feasibility"
 NCBI_DELAY = 0.34                  # NCBI limit without API key: 3 requests/second
 
+XLINK = "{http://www.w3.org/1999/xlink}href"
+ALI = "{http://www.niso.org/schemas/ali/1.0/}license_ref"
+
 RAW_CTGOV = Path("data/raw/ctgov")
+RAW_PMC = Path("data/raw/pmc")
 OUT = Path("data/feasibility")
 
 # Generic name -> brand names that appear in intervention fields.
@@ -120,15 +127,54 @@ def pmids_to_pmcids(pmids):
     return mapping
 
 
-# --- 3. Being in PMC is NOT the same as being Open Access ------------------
-def oa_license(pmcid):
-    r = requests.get(OA, params={"id": pmcid}, timeout=60)
-    time.sleep(NCBI_DELAY)
-    root = ET.fromstring(r.content)
-    rec = root.find(".//record")
-    if rec is None:          # e.g. <error code="idIsNotOpenAccess">
-        return None
-    return rec.get("license") or "unspecified"
+# --- 3. Being in PMC is NOT the same as being reusable ---------------------
+def article_pmcid(article):
+    for aid in article.iter("article-id"):
+        if aid.get("pub-id-type") in ("pmc", "pmcid") and aid.text:
+            t = aid.text.strip()
+            return t if t.startswith("PMC") else "PMC" + t
+    return None
+
+
+def licence_of(article):
+    """Return (licence_url_or_type, has_full_text_body)."""
+    lic = None
+    for el in article.iter("license"):
+        lic = el.get(XLINK) or el.get("license-type")
+        ref = el.find(f".//{ALI}")
+        if ref is not None and ref.text:
+            lic = ref.text.strip()
+        if lic:
+            break
+    return lic, article.find(".//body") is not None
+
+
+def fetch_pmc(pmcids, batch_size=20):
+    """EFetch JATS XML in batches; save each article raw; return {pmcid: (licence, has_body)}."""
+    RAW_PMC.mkdir(parents=True, exist_ok=True)
+    info = {}
+    for i in range(0, len(pmcids), batch_size):
+        batch = [p.replace("PMC", "") for p in pmcids[i:i + batch_size]]
+        r = requests.get(EFETCH, params={"db": "pmc", "id": ",".join(batch), "retmode": "xml",
+                                         "tool": TOOL, "email": EMAIL}, timeout=120)
+        r.raise_for_status()
+        root = ET.fromstring(r.content)
+        for art in root.iter("article"):
+            pmcid = article_pmcid(art)
+            if not pmcid:
+                continue
+            info[pmcid] = licence_of(art)
+            (RAW_PMC / f"{pmcid}.xml").write_bytes(ET.tostring(art, encoding="utf-8"))
+        time.sleep(NCBI_DELAY)
+    missing = set(pmcids) - set(info)
+    if missing:
+        print(f"[pmc] WARNING: {len(missing)} PMCIDs not returned by EFetch, e.g. {sorted(missing)[:3]}")
+    return info
+
+
+def is_reusable(lic, has_body):
+    # Reusable = full text actually delivered AND an explicit open licence.
+    return has_body and bool(lic) and ("creativecommons" in lic.lower() or lic == "open-access")
 
 
 # --- 4. openFDA: does a label exist for each drug? -------------------------
@@ -157,13 +203,13 @@ def main():
     all_pmids = sorted({p for r in rows for p in r["result_pmids"] + r["derived_pmids"]})
     print(f"[pubmed] {len(all_pmids)} linked PMIDs; converting to PMCIDs ...")
     pmc = pmids_to_pmcids(all_pmids)
-    print(f"[pmc] {len(pmc)} have a PMCID; checking Open Access status ...")
-    licence = {pmcid: oa_license(pmcid) for pmcid in sorted(set(pmc.values()))}
+    print(f"[pmc] {len(pmc)} PMIDs have a PMCID; fetching JATS XML to check licences ...")
+    info = fetch_pmc(sorted(set(pmc.values())))
 
     for r in rows:
         linked = r["result_pmids"] + r["derived_pmids"]
         pmcids = sorted({pmc[p] for p in linked if p in pmc})
-        oa = [f"{c}({licence[c]})" for c in pmcids if licence.get(c)]
+        oa = [f"{c}({info[c][0]})" for c in pmcids if c in info and is_reusable(*info[c])]
         r["pmcids"] = "; ".join(pmcids)
         r["oa_pmcids"] = "; ".join(oa)
         r["usable"] = bool(oa) and bool(r["target_drugs"])
@@ -184,6 +230,12 @@ def main():
         "with_RESULT_pmid": sum(bool(r["result_pmids"]) for r in rows),
         "with_any_pmid": sum(bool(r["result_pmids"] or r["derived_pmids"]) for r in rows),
         "with_pmcid": sum(bool(r["pmcids"]) for r in rows),
+        "with_pmcid_and_target_drug": sum(bool(r["pmcids"]) and bool(r["target_drugs"]) for r in rows),
+        "pmc_articles_licence_breakdown": {
+            "reusable (CC/open-access + full text)": sum(is_reusable(*v) for v in info.values()),
+            "full text but no open licence": sum(v[1] and not is_reusable(*v) for v in info.values()),
+            "no full text delivered": sum(not v[1] for v in info.values()),
+        },
         "with_open_access_paper": sum(bool(r["oa_pmcids"]) for r in rows),
         "USABLE (OA paper + target drug)": sum(r["usable"] for r in rows),
         "openfda_labels_per_drug": labels,
