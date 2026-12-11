@@ -1,0 +1,1 @@
+Corpus = trials linked by NCT ID across registry, paper and label, because ground truth is checkable from the registry and the cross-document links are real.
