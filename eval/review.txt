@@ -1,0 +1,85 @@
+# id  accept | reject <reason> | edit <what changed>   (reserves: only if needed)
+G-exact-01  accept
+G-exact-02  accept
+G-exact-03  accept
+G-exact-04  accept
+G-exact-05  accept
+G-exact-06  accept
+G-exact-07  accept
+G-exact-08  accept
+G-exact-09  accept
+G-exact-10  accept
+G-exact-11  accept
+G-exact-12  accept
+G-exact-13  
+G-exact-14  
+G-exact-15  
+G-exact-16  
+G-exact-17  
+G-exact-18  
+G-temporal-01  accept
+G-temporal-02  accept
+G-temporal-03  accept
+G-temporal-04  accept
+G-temporal-05  accept
+G-temporal-06  accept
+G-temporal-07  accept
+G-temporal-08  accept
+G-temporal-09  
+G-temporal-10  
+G-temporal-11  
+G-temporal-12  
+G-temporal-13  
+G-temporal-14  
+G-relationship-01  accept
+G-relationship-02  accept
+G-relationship-03  accept
+G-relationship-04  accept
+G-relationship-05  accept
+G-relationship-06  accept
+G-relationship-07  accept
+G-relationship-08  accept
+G-relationship-09  
+G-relationship-10  
+G-relationship-11  
+G-relationship-12  
+G-relationship-13  
+G-relationship-14  
+G-semantic-01  accept
+G-semantic-02  accept
+G-semantic-03  accept
+G-semantic-04  accept
+G-semantic-05  accept
+G-semantic-06  accept
+G-semantic-07  accept
+G-semantic-08  accept
+G-semantic-09  
+G-semantic-10  
+G-semantic-11  
+G-semantic-12  
+G-semantic-13  
+G-semantic-14  
+G-multi_hop-01  accept
+G-multi_hop-02  accept
+G-multi_hop-03  accept
+G-multi_hop-04  accept
+G-multi_hop-05  accept
+G-multi_hop-06  accept
+G-multi_hop-07  accept
+G-multi_hop-08  accept
+G-multi_hop-09  
+G-multi_hop-10  
+G-multi_hop-11  
+G-unanswerable-01 accept
+G-unanswerable-02 accept 
+G-unanswerable-03 accept 
+G-unanswerable-04 accept
+G-unanswerable-05 accept
+G-unanswerable-06 accept
+G-unanswerable-07 accept
+G-unanswerable-08  
+G-unanswerable-09  
+G-unanswerable-10  
+G-unanswerable-11  
+G-unanswerable-12  
+G-unanswerable-13  

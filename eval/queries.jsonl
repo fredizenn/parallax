@@ -1,0 +1,64 @@
+{"id": "G-exact-01", "query": "What was the Post-Treatment IOP (Intraocular Pressure) for Topical Latanoprost in NCT00224289?", "type": "exact", "hard_negative": false, "split": "test"}
+{"id": "G-exact-02", "query": "What was the Mean Diurnal Washed Out IOP Change From Baseline at 24 Months Compared Between Treatment and Control Groups. for Hydrus Aqueous Implant (Treatment) in NCT01539239?", "type": "exact", "hard_negative": false, "split": "test"}
+{"id": "G-exact-03", "query": "What was the Mean Intraocular Pressure (IOP) at 10:00 AM for Tafluprost in NCT00966940?", "type": "exact", "hard_negative": false, "split": "test"}
+{"id": "G-exact-04", "query": "What was the Number of Participants With Treatment Emergent Ocular Adverse Events (AEs): Stage II for Latanoprost 0.005% and Taprenepag 0.005% (Stage II) in NCT00572455?", "type": "exact", "hard_negative": false, "split": "test"}
+{"id": "G-exact-05", "query": "What was the Intraocular Pressure (IOP) at Week 12 for Latanoprost 0.005% Ophthalmic Solution in NCT00811564?", "type": "exact", "hard_negative": false, "split": "test"}
+{"id": "G-exact-06", "query": "What was the Intraocular Pressure (IOP) Measured by Tonometry in Millimeters of Mercury at Last Follow-up for 180 Degrees in NCT02628223?", "type": "exact", "hard_negative": false, "split": "test"}
+{"id": "G-exact-07", "query": "What was the Mean Percent Change From Baseline in Intraocular Pressure (IOP) at Week 12 for Rocklatan (Latanoprost +2) in NCT05283395?", "type": "exact", "hard_negative": false, "split": "test"}
+{"id": "G-exact-08", "query": "What was the Presence of Retinal Blood Flow Autoregulation for Patients With RVD in NCT01105065?", "type": "exact", "hard_negative": false, "split": "test"}
+{"id": "G-exact-09", "query": "What was the Proportion of Subjects Achieving a ≥ 20% Change in Mean Diurnal IOP at 12 Months for Selective Laser Trabeculoplasty (SLT) in NCT02928289?", "type": "exact", "hard_negative": false, "split": "test"}
+{"id": "G-multi_hop-01", "query": "What was the primary outcome of the trial reported in the paper \"Efficacy and Safety of the Travoprost Intraocular Implant in Reducing Topical IOP-Lowering Medication Burden in Patients with Open-Angle Glaucoma or Ocular Hypertension\"?", "type": "multi_hop", "hard_negative": false, "split": "test"}
+{"id": "G-multi_hop-02", "query": "What was the primary outcome of the trial reported in the paper \"Phase 2 Randomized Clinical Study of Netarsudil Ophthalmic Solution in Japanese Patients with Primary Open-Angle Glaucoma or Ocular Hypertension\"?", "type": "multi_hop", "hard_negative": false, "split": "test"}
+{"id": "G-multi_hop-03", "query": "What was the primary outcome of the trial reported in the paper \"Randomized Trial of Brinzolamide/Brimonidine Versus Brinzolamide Plus Brimonidine for Open-Angle Glaucoma or Ocular Hypertension\"?", "type": "multi_hop", "hard_negative": false, "split": "test"}
+{"id": "G-multi_hop-04", "query": "What was the primary outcome of the trial reported in the paper \"Phase 3 Clinical Trial Comparing the Safety and Efficacy of Netarsudil to Ripasudil in Patients with Primary Open-Angle Glaucoma or Ocular Hypertension: Japan Rho Kinase Elevated Intraocular Pressure Treatment Trial (J-ROCKET)\"?", "type": "multi_hop", "hard_negative": false, "split": "test"}
+{"id": "G-multi_hop-05", "query": "What was the primary outcome of the trial reported in the paper \"Twenty-four-hour effects of bimatoprost 0.01% monotherapy on intraocular pressure and ocular perfusion pressure\"?", "type": "multi_hop", "hard_negative": false, "split": "test"}
+{"id": "G-relationship-01", "query": "Which paper reports the results of NCT04615403?", "type": "relationship", "hard_negative": false, "split": "test"}
+{"id": "G-relationship-02", "query": "Which drugs were compared in NCT01166594?", "type": "relationship", "hard_negative": false, "split": "test"}
+{"id": "G-relationship-03", "query": "Which paper reports the results of NCT01895972?", "type": "relationship", "hard_negative": false, "split": "test"}
+{"id": "G-relationship-04", "query": "Which drugs were compared in NCT00527592?", "type": "relationship", "hard_negative": false, "split": "test"}
+{"id": "G-relationship-05", "query": "Which paper reports the results of NCT01223378?", "type": "relationship", "hard_negative": false, "split": "test"}
+{"id": "G-relationship-06", "query": "Which drugs were compared in NCT00809848?", "type": "relationship", "hard_negative": false, "split": "test"}
+{"id": "G-semantic-01", "query": "How many patients took part in the LOTUS trial?", "type": "semantic", "hard_negative": false, "split": "test"}
+{"id": "G-semantic-02", "query": "How many patients took part in the SPARCS trial?", "type": "semantic", "hard_negative": false, "split": "test"}
+{"id": "G-semantic-03", "query": "How many patients took part in the COMPASS-XT trial?", "type": "semantic", "hard_negative": false, "split": "test"}
+{"id": "G-semantic-04", "query": "How many patients took part in the DIOPSYS-ND trial?", "type": "semantic", "hard_negative": false, "split": "test"}
+{"id": "G-semantic-05", "query": "How many patients took part in the ECLIPSE trial?", "type": "semantic", "hard_negative": false, "split": "test"}
+{"id": "G-semantic-06", "query": "How many patients took part in the AMCT trial?", "type": "semantic", "hard_negative": false, "split": "test"}
+{"id": "G-temporal-01", "query": "When did NCT02764697 start?", "type": "temporal", "hard_negative": false, "split": "test"}
+{"id": "G-temporal-02", "query": "When did NCT05686421 start?", "type": "temporal", "hard_negative": false, "split": "test"}
+{"id": "G-temporal-03", "query": "When did NCT00539526 start?", "type": "temporal", "hard_negative": false, "split": "test"}
+{"id": "G-temporal-04", "query": "Over what time frame was the primary outcome of NCT01068964 measured?", "type": "temporal", "hard_negative": false, "split": "test"}
+{"id": "G-temporal-05", "query": "When did NCT02325518 start?", "type": "temporal", "hard_negative": false, "split": "test"}
+{"id": "G-temporal-06", "query": "Over what time frame was the primary outcome of NCT02512042 measured?", "type": "temporal", "hard_negative": false, "split": "test"}
+{"id": "G-unanswerable-01", "query": "What was the Blood Oxygenation at 5 years in NCT01711177?", "type": "unanswerable", "hard_negative": false, "split": "test"}
+{"id": "G-unanswerable-02", "query": "What was the Intraocular Pressure at 5 years in NCT00572936?", "type": "unanswerable", "hard_negative": false, "split": "test"}
+{"id": "G-unanswerable-03", "query": "What was the Change in Tear Break up Time (TBUT) at 5 years in NCT00798694?", "type": "unanswerable", "hard_negative": false, "split": "test"}
+{"id": "G-unanswerable-04", "query": "What was the Intraocular Pressure (Measured in mm Hg) Less or Equal to 21 mm Hg on no Topical Hypotensive Meds at 5 years in NCT00323284?", "type": "unanswerable", "hard_negative": false, "split": "test"}
+{"id": "G-unanswerable-05", "query": "What was the Postoperative Intraocular Pressure Change at 5 years in NCT00538590?", "type": "unanswerable", "hard_negative": false, "split": "test"}
+{"id": "HN-02a", "query": "Which drug did NCT01175902 compare with Cosopt?", "type": "relationship", "hard_negative": true, "split": "test"}
+{"id": "HN-02b", "query": "When did NCT01175902 start?", "type": "temporal", "hard_negative": true, "split": "test"}
+{"id": "HN-03", "query": "Did BAK-free travoprost lower IOP more than latanoprost in NCT01510145?", "type": "exact", "hard_negative": true, "split": "test"}
+{"id": "HN-04", "query": "What was the change from baseline in IOP at week 12 (hour 0) for the 13 mg bimatoprost ocular insert in NCT01915940?", "type": "exact", "hard_negative": true, "split": "test"}
+{"id": "HN-05", "query": "How many patients were in the APOLLO study?", "type": "semantic", "hard_negative": true, "split": "test"}
+{"id": "HN-08a", "query": "How many patients received latanoprost in NCT01175902?", "type": "exact", "hard_negative": true, "split": "test"}
+{"id": "HN-08b", "query": "Which treatment did group A receive first in the NCT01175902 crossover?", "type": "multi_hop", "hard_negative": true, "split": "test"}
+{"id": "HN-09", "query": "Was NCT01175902 masked?", "type": "exact", "hard_negative": true, "split": "test"}
+{"id": "HN-10", "query": "What was diastolic blood pressure at 8 am after 4 weeks of latanoprost in NCT01175902?", "type": "exact", "hard_negative": true, "split": "test"}
+{"id": "HN-11", "query": "What did the investigators expect for the upper CI limit in NCT01175902's non-inferiority analysis?", "type": "exact", "hard_negative": true, "split": "test"}
+{"id": "HN-12", "query": "What was IOP at 8 am on latanoprost in the second treatment period of NCT01175902?", "type": "temporal", "hard_negative": true, "split": "test"}
+{"id": "HN-13", "query": "What was systolic blood pressure at 12 pm after 4 weeks of dorzolamide/timolol in NCT01175902?", "type": "exact", "hard_negative": true, "split": "test"}
+{"id": "HN-14", "query": "What was the difference in IOP between dorzolamide/timolol and latanoprost in NCT01175902?", "type": "exact", "hard_negative": true, "split": "test"}
+{"id": "G-exact-10", "query": "What was the Number of Adverse Events for B (Doble Therapy) in NCT01062971?", "type": "exact", "hard_negative": false, "split": "dev"}
+{"id": "G-exact-11", "query": "What was the Intraocular Pressure Within Normal Limits (<24 mm Hg) for 15 mg Anecortave Acetate in NCT00884039?", "type": "exact", "hard_negative": false, "split": "dev"}
+{"id": "G-exact-12", "query": "What was the Tolerability - Conjunctival Hyperemia for Bimatoprost in NCT00440011?", "type": "exact", "hard_negative": false, "split": "dev"}
+{"id": "G-multi_hop-06", "query": "What was the primary outcome of the trial reported in the paper \"Maximum Tolerated Medical Therapy for Glaucoma: Fixed-Dose Combinations of Timolol, Dorzolamide, Brimonidine with Latanoprost Versus Timolol, Dorzolamide with Latanoprost\"?", "type": "multi_hop", "hard_negative": false, "split": "dev"}
+{"id": "G-multi_hop-07", "query": "What was the primary outcome of the trial reported in the paper \"Bimatoprost 0.03%/timolol 0.5% preservative-free ophthalmic solution versus bimatoprost 0.03%/timolol 0.5% ophthalmic solution (Ganfort) for glaucoma or ocular hypertension: a 12-week randomised controlled trial\"?", "type": "multi_hop", "hard_negative": false, "split": "dev"}
+{"id": "G-multi_hop-08", "query": "What was the primary outcome of the trial reported in the paper \"Phase 2b, Randomized, 3-Month, Dose-Finding Study of Sepetaprost in Patients with Primary Open-Angle Glaucoma or Ocular Hypertension: The ANGEL Study\"?", "type": "multi_hop", "hard_negative": false, "split": "dev"}
+{"id": "G-relationship-07", "query": "Which paper reports the results of NCT01241240?", "type": "relationship", "hard_negative": false, "split": "dev"}
+{"id": "G-relationship-08", "query": "Which drugs were compared in NCT01722604?", "type": "relationship", "hard_negative": false, "split": "dev"}
+{"id": "G-semantic-07", "query": "What eye pressure result did the Implant group have in STAR-I (6 months after implantation surgery)?", "type": "semantic", "hard_negative": false, "split": "dev"}
+{"id": "G-semantic-08", "query": "How many patients took part in the VEGA trial?", "type": "semantic", "hard_negative": false, "split": "dev"}
+{"id": "G-temporal-07", "query": "When did NCT02742649 start?", "type": "temporal", "hard_negative": false, "split": "dev"}
+{"id": "G-temporal-08", "query": "Over what time frame was the primary outcome of NCT02754570 measured?", "type": "temporal", "hard_negative": false, "split": "dev"}
+{"id": "G-unanswerable-06", "query": "What was the Diurnal Intraocular Pressure Control at 5 years in NCT00379834?", "type": "unanswerable", "hard_negative": false, "split": "dev"}
+{"id": "G-unanswerable-07", "query": "What was the Change in Intraocular Pressure During Nitrous Oxide Sedation at 5 years in NCT00967694?", "type": "unanswerable", "hard_negative": false, "split": "dev"}

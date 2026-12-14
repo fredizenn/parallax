@@ -1,0 +1,5 @@
+# Test split frozen. Do not edit test lines in queries.jsonl / gold.jsonl.
+sha256 85a9ab250c33597f228d1a071b85ab7f18fabd05067b15f5f59fdd321169b1b7
+n_test 50
+n_dev 14
+frozen_at 2026-12-14T20:12:55

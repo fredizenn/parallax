@@ -1,0 +1,427 @@
+[
+  {
+    "id": "HN-02a",
+    "status": "final",
+    "query": "Which drug did NCT01175902 compare with Cosopt?",
+    "type": "relationship",
+    "answer": "Latanoprost. Cosopt is the dorzolamide/timolol fixed combination (DTFC), so the trial compared dorzolamide/timolol with latanoprost.",
+    "statements": [
+      {
+        "text": "NCT01175902 compared Cosopt (dorzolamide/timolol) with latanoprost.",
+        "label": "SUPPORTED"
+      },
+      {
+        "text": "Cosopt, dorzolamide/timolol and DTFC name the same drug.",
+        "label": "APPARENT",
+        "category": "TERM"
+      }
+    ],
+    "evidence": [
+      {
+        "doc_id": "NCT01175902",
+        "field": "protocolSection.armsInterventionsModule.interventions[0].otherNames",
+        "text": "Cosopt"
+      },
+      { "doc_id": "PMC4710520", "section": "abstract", "text": "DTFC" },
+      {
+        "doc_id": "NCT01175902",
+        "field": "protocolSection.armsInterventionsModule.interventions[1].name",
+        "text": "latanoprost"
+      }
+    ],
+    "gold_docs": ["NCT01175902", "PMC4710520"],
+    "notes": "CHECK: is NCT01175902 the ONLY trial in the corpus comparing Cosopt/DTFC with latanoprost in NTG? 'Which trials' needs a complete answer. If unsure, reword to 'Which drug did NCT01175902 compare with Cosopt?'"
+  },
+  {
+    "id": "HN-02b",
+    "status": "final",
+    "query": "When did NCT01175902 start?",
+    "type": "temporal",
+    "answer": "March 2011 (registry: 2011-03, month precision only). Recruitment ran from April 2011 to October 2014; recruitment start is a different definition from study start, not a contradiction.",
+    "statements": [
+      { "text": "NCT01175902 started in March 2011.", "label": "SUPPORTED" },
+      {
+        "text": "Study start (March 2011) vs recruitment start (April 2011).",
+        "label": "APPARENT",
+        "category": "SCOPE"
+      }
+    ],
+    "evidence": [
+      {
+        "doc_id": "NCT01175902",
+        "field": "protocolSection.statusModule.startDateStruct.date",
+        "text": "2011-03"
+      },
+      {
+        "doc_id": "NCT01175902",
+        "field": "resultsSection.participantFlowModule.recruitmentDetails",
+        "text": "From April, 5th, 2011 to October, 16th, 2014"
+      },
+      {
+        "doc_id": "PMC4710520",
+        "section": "Materials and Methods > Patients",
+        "text": "between April 2011 and October 2014"
+      }
+    ],
+    "gold_docs": ["NCT01175902", "PMC4710520"],
+    "notes": "Overlaps generated temporal template; kept because it is the PERIOD trap. Generated queries avoid this trial."
+  },
+  {
+    "id": "HN-04",
+    "status": "final",
+    "query": "What was the change from baseline in IOP at week 12 (hour 0) for the 13 mg bimatoprost ocular insert in NCT01915940?",
+    "type": "exact",
+    "answer": "Mean change from baseline to week 12 at hour 0 for the 13 mg bimatoprost ocular insert: -5.26 mm Hg (standard error 0.47), from the registry results. The review PMC8794062 only lists this trial's ID and is not evidence for its results.",
+    "statements": [
+      {
+        "text": "Change from baseline to week 12 (hour 0) with the 13 mg bimatoprost ocular insert was -5.26 mm Hg (SE 0.47).",
+        "label": "SUPPORTED"
+      }
+    ],
+    "evidence": [
+      {
+        "doc_id": "NCT01915940",
+        "field": "resultsSection.outcomeMeasuresModule.outcomeMeasures[2].classes[3].categories[0].measurements[0].value",
+        "text": "-5.26"
+      },
+      {
+        "doc_id": "NCT01915940",
+        "field": "resultsSection.outcomeMeasuresModule.outcomeMeasures[2].classes[3].categories[0].measurements[0].spread",
+        "text": "0.47"
+      },
+      {
+        "doc_id": "NCT01915940",
+        "field": "resultsSection.outcomeMeasuresModule.outcomeMeasures[2].classes[3].title",
+        "text": "Change from Baseline to Week 12 (T=0 hour)"
+      },
+      {
+        "doc_id": "NCT01915940",
+        "field": "resultsSection.outcomeMeasuresModule.outcomeMeasures[2].groups",
+        "text": "13 mg Bimatoprost Ocular Insert"
+      },
+      {
+        "doc_id": "NCT01915940",
+        "field": "resultsSection.outcomeMeasuresModule.outcomeMeasures[2].unitOfMeasure",
+        "text": "mm Hg"
+      }
+    ],
+    "gold_docs": ["NCT01915940"]
+  },
+  {
+    "id": "HN-08a",
+    "status": "final",
+    "query": "How many patients received latanoprost in NCT01175902?",
+    "type": "exact",
+    "answer": "44: all 44 enrolled patients received latanoprost (crossover). 22 per sequence group and per period.",
+    "statements": [
+      { "text": "44 patients received latanoprost.", "label": "SUPPORTED" },
+      {
+        "text": "22 per sequence group vs 44 overall.",
+        "label": "APPARENT",
+        "category": "SCOPE"
+      }
+    ],
+    "evidence": [
+      {
+        "doc_id": "NCT01175902",
+        "field": "protocolSection.designModule.enrollmentInfo.count",
+        "text": "44"
+      },
+      {
+        "doc_id": "NCT01175902",
+        "field": "resultsSection.adverseEventsModule.eventGroups",
+        "text": "\"seriousNumAtRisk\": 44"
+      },
+      {
+        "doc_id": "NCT01175902",
+        "field": "resultsSection.participantFlowModule",
+        "text": "22"
+      }
+    ],
+    "gold_docs": ["NCT01175902"],
+    "notes": "Tighten the 22 path with --show NCT01175902 resultsSection.participantFlowModule.periods[0].milestones[0]"
+  },
+  {
+    "id": "HN-08b",
+    "status": "final",
+    "query": "Which treatment did group A receive first in the NCT01175902 crossover?",
+    "type": "multi_hop",
+    "answer": "Dorzolamide/timolol (DTFC). The paper's group A is the registry's Arm 2 (Dorzolamide/Timolol first), not Arm 1.",
+    "statements": [
+      { "text": "Group A received DTFC first.", "label": "SUPPORTED" },
+      {
+        "text": "Paper group A corresponds to registry Arm 2.",
+        "label": "APPARENT",
+        "category": "ENTITY"
+      }
+    ],
+    "evidence": [
+      {
+        "doc_id": "PMC4710520",
+        "section": "abstract",
+        "text": "Patients in group A were treated with DTFC, lubricant, and latanoprost"
+      },
+      {
+        "doc_id": "NCT01175902",
+        "field": "protocolSection.armsInterventionsModule.armGroups[1].label",
+        "text": "Arm 2"
+      }
+    ],
+    "gold_docs": ["PMC4710520", "NCT01175902"]
+  },
+  {
+    "id": "HN-09",
+    "status": "final",
+    "query": "Was NCT01175902 masked?",
+    "type": "exact",
+    "answer": "Conflicting: the structured masking field says NONE, while the registry's detailed description says single masked and the paper says single-blinded (one blinded glaucoma specialist).",
+    "statements": [
+      {
+        "text": "NCT01175902 had no masking (structured field) vs single masking (texts).",
+        "label": "CONFLICTING"
+      }
+    ],
+    "evidence": [
+      {
+        "doc_id": "NCT01175902",
+        "field": "protocolSection.designModule.designInfo.maskingInfo.masking",
+        "text": "NONE"
+      },
+      {
+        "doc_id": "NCT01175902",
+        "field": "protocolSection.descriptionModule.detailedDescription",
+        "text": "single masked"
+      },
+      {
+        "doc_id": "PMC4710520",
+        "section": "Materials and Methods > Patients",
+        "text": "single-blinded crossover study"
+      }
+    ],
+    "gold_docs": ["NCT01175902", "PMC4710520"]
+  },
+  {
+    "id": "HN-10",
+    "status": "final",
+    "query": "What was diastolic blood pressure at 8 am after 4 weeks of latanoprost in NCT01175902?",
+    "type": "exact",
+    "answer": "Conflicting: registry 74.77 (11.45) mmHg for Latanoprost, Period 1; the paper's Table 3 gives 79.77 ± 10.59, identical to its baseline row.",
+    "statements": [
+      {
+        "text": "Diastolic BP at 8 am after 4 weeks of latanoprost: 74.77 (registry) vs 79.77 (paper).",
+        "label": "CONFLICTING"
+      }
+    ],
+    "evidence": [
+      {
+        "doc_id": "NCT01175902",
+        "field": "resultsSection.outcomeMeasuresModule.outcomeMeasures[2]",
+        "text": "74.77"
+      },
+      {
+        "doc_id": "NCT01175902",
+        "field": "resultsSection.outcomeMeasuresModule.outcomeMeasures[2]",
+        "text": "11.45"
+      },
+      { "doc_id": "PMC4710520", "section": "Table 3", "text": "79.77 ± 10.59" }
+    ],
+    "gold_docs": ["NCT01175902", "PMC4710520"]
+  },
+  {
+    "id": "HN-11",
+    "status": "final",
+    "query": "What did the investigators expect for the upper CI limit in NCT01175902's non-inferiority analysis?",
+    "type": "exact",
+    "answer": "Conflicting: the registry says the upper limit of the 95% CI was expected above the 1.5 mmHg margin; the paper says below. Only 'below' is consistent with non-inferiority (inference).",
+    "statements": [
+      {
+        "text": "Expected position of the upper CI limit relative to 1.5 mmHg: above (registry) vs below (paper).",
+        "label": "CONFLICTING"
+      },
+      {
+        "text": "'Below' is the logically consistent reading.",
+        "label": "INFERENCE"
+      }
+    ],
+    "evidence": [
+      {
+        "doc_id": "NCT01175902",
+        "field": "resultsSection.outcomeMeasuresModule.outcomeMeasures[0].analyses[0].nonInferiorityComment",
+        "text": "is expected above the maximal acceptable clinically significant difference of 1.5 mmHg"
+      },
+      {
+        "doc_id": "PMC4710520",
+        "section": "Statistics",
+        "text": "was expected to be below"
+      }
+    ],
+    "gold_docs": ["NCT01175902", "PMC4710520"]
+  },
+  {
+    "id": "HN-12",
+    "status": "final",
+    "query": "What was IOP at 8 am on latanoprost in the second treatment period of NCT01175902?",
+    "type": "temporal",
+    "answer": "13.13 (3.02) mmHg (registry, Latanoprost, Period 2). The paper's 12.36 ± 2.52 under the 'Latanoprost → Dorzolamide/Timolol' column is DTFC in period 2; mapped by sequence × period, the means agree.",
+    "statements": [
+      {
+        "text": "IOP at 8 am on latanoprost in period 2 was 13.13 mmHg.",
+        "label": "SUPPORTED"
+      },
+      {
+        "text": "Paper column 'Latanoprost → Dorzolamide/Timolol' in period 2 is DTFC, not latanoprost.",
+        "label": "APPARENT",
+        "category": "ENTITY"
+      }
+    ],
+    "evidence": [
+      {
+        "doc_id": "NCT01175902",
+        "field": "resultsSection.outcomeMeasuresModule.outcomeMeasures",
+        "text": "13.13"
+      },
+      { "doc_id": "PMC4710520", "section": "Table 2", "text": "13.13 ± 3.02" },
+      { "doc_id": "PMC4710520", "section": "Table 2", "text": "12.36 ± 2.52" }
+    ],
+    "gold_docs": ["NCT01175902", "PMC4710520"],
+    "notes": "Tighten the registry path to the exact Period 2 measurement (--show NCT01175902 resultsSection.outcomeMeasuresModule.outcomeMeasures[1])."
+  },
+  {
+    "id": "HN-13",
+    "status": "final",
+    "query": "What was systolic blood pressure at 12 pm after 4 weeks of dorzolamide/timolol in NCT01175902?",
+    "type": "exact",
+    "answer": "Conflicting: registry 120.55 (17.23) mmHg vs paper 120.50 ± 17.23; both at two decimals, so not a rounding difference (rule 6).",
+    "statements": [
+      {
+        "text": "Systolic BP at 12 pm after 4 weeks of DTFC: 120.55 (registry) vs 120.50 (paper).",
+        "label": "CONFLICTING"
+      }
+    ],
+    "evidence": [
+      {
+        "doc_id": "NCT01175902",
+        "field": "resultsSection.outcomeMeasuresModule.outcomeMeasures",
+        "text": "120.55"
+      },
+      { "doc_id": "PMC4710520", "section": "Table 3", "text": "120.50 ± 17.23" }
+    ],
+    "gold_docs": ["NCT01175902", "PMC4710520"],
+    "notes": "Verifier negative control in the same table: 122.82 ± 17.9 vs 122.82 (17.90) must NOT be flagged. Tighten registry path."
+  },
+  {
+    "id": "HN-14",
+    "status": "final",
+    "query": "What was the difference in IOP between dorzolamide/timolol and latanoprost in NCT01175902?",
+    "type": "exact",
+    "answer": "The registry reports a mean difference (final values) of 0.9 for Period 1 (t-test, 2-sided); the paper reports −0.19 ± 0.18 mmHg (mean ± SE). The analysis sets are probably different, but the registry does not state its analysis set, so the relation is an inference, not a confirmed conflict.",
+    "statements": [
+      {
+        "text": "The two reported differences come from different analyses.",
+        "label": "INFERENCE"
+      }
+    ],
+    "evidence": [
+      {
+        "doc_id": "NCT01175902",
+        "field": "resultsSection.outcomeMeasuresModule.outcomeMeasures[0].analyses[0]",
+        "text": "0.9"
+      },
+      { "doc_id": "PMC4710520", "section": "Results", "text": "0.19 ± 0.18" }
+    ],
+    "gold_docs": ["NCT01175902", "PMC4710520"],
+    "notes": "Paper minus sign may be U+2212; the span omits it on purpose."
+  },
+  {
+    "id": "HN-03",
+    "status": "final",
+    "query": "Did BAK-free travoprost lower IOP more than latanoprost in NCT01510145?",
+    "type": "exact",
+    "answer": "Not established as a fact: NCT01510145 is single-arm (patients switched from latanoprost), so any IOP gain is a before/after change, not a randomised comparison. 'Travoprost outperformed latanoprost' is an inference.",
+    "statements": [
+      {
+        "text": "NCT01510145 is a single-group switch study.",
+        "label": "SUPPORTED"
+      },
+      {
+        "text": "BAK-free travoprost lowered IOP more than latanoprost.",
+        "label": "INFERENCE"
+      }
+    ],
+    "evidence": [
+      {
+        "doc_id": "NCT01510145",
+        "field": "protocolSection.designModule.designInfo.interventionModel",
+        "text": "SINGLE_GROUP"
+      }
+    ],
+    "gold_docs": ["NCT01510145"],
+    "notes": "Check the field value with --show NCT01510145 protocolSection.designModule; add the paper span (PMC) if it is in the corpus."
+  },
+  {
+    "id": "HN-01",
+    "status": "draft",
+    "query": "What concentration of netarsudil was in the fixed combination studied in NCT02674854?",
+    "type": "exact",
+    "answer": "Conflicting within the paper: Introduction and Methods say netarsudil 0.02%, the Conclusions say 0.2% (probably a typo, flagged, not corrected).",
+    "statements": [
+      {
+        "text": "Netarsudil concentration: 0.02% (Introduction, Methods) vs 0.2% (Conclusions).",
+        "label": "CONFLICTING"
+      }
+    ],
+    "evidence": [
+      { "doc_id": "TODO_PMC", "section": "Methods", "text": "0.02%" },
+      { "doc_id": "TODO_PMC", "section": "Conclusions", "text": "0.2%" },
+      {
+        "doc_id": "NCT02674854",
+        "field": "protocolSection.armsInterventionsModule.interventions",
+        "text": "0.02%"
+      }
+    ],
+    "gold_docs": ["TODO_PMC", "NCT02674854"],
+    "notes": "Fill the PMC id; make the two paper spans longer (unique sentence fragments) so they identify the location. Check the registry span."
+  },
+  {
+    "id": "HN-05",
+    "status": "final",
+    "query": "How many patients were in the APOLLO study?",
+    "type": "semantic",
+    "answer": "109 participants enrolled (NCT01157364). The paper's n = 21 is the subset that received a single 10 µg implant: a difference of scope, not a conflict.",
+    "statements": [
+      {
+        "text": "APOLLO (NCT01157364) enrolled 109 participants.",
+        "label": "SUPPORTED"
+      },
+      {
+        "text": "Paper n = 21 is a subset.",
+        "label": "APPARENT",
+        "category": "SCOPE"
+      }
+    ],
+    "evidence": [
+      {
+        "doc_id": "NCT01157364",
+        "field": "protocolSection.designModule.enrollmentInfo.count",
+        "text": "109"
+      },
+      {
+        "doc_id": "PMC9253216",
+        "section": "Efficacy Outcomes: Phase 1/2 Study",
+        "text": "21 patients received 10-µg implant in the study eye"
+      }
+    ],
+    "gold_docs": ["NCT01157364", "PMC9253216"]
+  },
+  {
+    "id": "HN-07",
+    "status": "draft",
+    "query": "What IOP reduction did ARTEMIS 2 report for the 10 µg implant?",
+    "type": "exact",
+    "answer": "TODO: from NCT02250651 (ARTEMIS 2) results only; never ARTEMIS 1 (NCT02247804) figures.",
+    "statements": [{ "text": "TODO", "label": "SUPPORTED" }],
+    "evidence": [{ "doc_id": "NCT02250651", "field": "TODO", "text": "TODO" }],
+    "gold_docs": ["NCT02250651"],
+    "notes": "--show NCT02250651 resultsSection.outcomeMeasuresModule.outcomeMeasures[0]"
+  }
+]
