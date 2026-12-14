@@ -1,0 +1,192 @@
+{
+  "train_queries": 1650,
+  "test_queries": 50,
+  "rule_query_type": {
+    "all": {
+      "accuracy": 0.42,
+      "macro_f1": 0.2634,
+      "n": 50
+    },
+    "hard_negatives": {
+      "accuracy": 0.6154,
+      "macro_f1": 0.4476,
+      "n": 13
+    }
+  },
+  "minilm_lr": {
+    "all": {
+      "accuracy": 0.58,
+      "macro_f1": 0.4073,
+      "n": 50
+    },
+    "hard_negatives": {
+      "accuracy": 0.3846,
+      "macro_f1": 0.2238,
+      "n": 13
+    }
+  },
+  "minilm_lr_report": {
+    "contradiction": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "exact": {
+      "precision": 0.6666666666666666,
+      "recall": 0.5882352941176471,
+      "f1-score": 0.625,
+      "support": 17.0
+    },
+    "multi_hop": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 6.0
+    },
+    "relationship": {
+      "precision": 0.7,
+      "recall": 1.0,
+      "f1-score": 0.8235294117647058,
+      "support": 7.0
+    },
+    "semantic": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 7.0
+    },
+    "temporal": {
+      "precision": 0.7,
+      "recall": 0.875,
+      "f1-score": 0.7777777777777778,
+      "support": 8.0
+    },
+    "unanswerable": {
+      "precision": 0.45454545454545453,
+      "recall": 1.0,
+      "f1-score": 0.625,
+      "support": 5.0
+    },
+    "accuracy": 0.58,
+    "macro avg": {
+      "precision": 0.36017316017316015,
+      "recall": 0.4947478991596639,
+      "f1-score": 0.4073295985060691,
+      "support": 50.0
+    },
+    "weighted avg": {
+      "precision": 0.48212121212121206,
+      "recall": 0.58,
+      "f1-score": 0.5147385620915033,
+      "support": 50.0
+    }
+  },
+  "errors_lr": [
+    [
+      "What was the Intraocular Pressure (IOP) Measured by Tonometry in Millimeters of Mercury at Last Follow-up for 180 Degrees in NCT02628223?",
+      "exact",
+      "unanswerable"
+    ],
+    [
+      "What was the Presence of Retinal Blood Flow Autoregulation for Patients With RVD in NCT01105065?",
+      "exact",
+      "unanswerable"
+    ],
+    [
+      "What was the primary outcome of the trial reported in the paper \"Efficacy and Safety of the Travoprost Intraocular Implant in Reducing Topical IOP-Lowering Medication Burden in Patients with Open-Angle Glaucoma or Ocular Hypertension\"?",
+      "multi_hop",
+      "exact"
+    ],
+    [
+      "What was the primary outcome of the trial reported in the paper \"Phase 2 Randomized Clinical Study of Netarsudil Ophthalmic Solution in Japanese Patients with Primary Open-Angle Glaucoma or Ocular Hypertension\"?",
+      "multi_hop",
+      "exact"
+    ],
+    [
+      "What was the primary outcome of the trial reported in the paper \"Randomized Trial of Brinzolamide/Brimonidine Versus Brinzolamide Plus Brimonidine for Open-Angle Glaucoma or Ocular Hypertension\"?",
+      "multi_hop",
+      "exact"
+    ],
+    [
+      "What was the primary outcome of the trial reported in the paper \"Phase 3 Clinical Trial Comparing the Safety and Efficacy of Netarsudil to Ripasudil in Patients with Primary Open-Angle Glaucoma or Ocular Hypertension: Japan Rho Kinase Elevated Intraocular Pressure Treatment Trial (J-ROCKET)\"?",
+      "multi_hop",
+      "semantic"
+    ],
+    [
+      "What was the primary outcome of the trial reported in the paper \"Twenty-four-hour effects of bimatoprost 0.01% monotherapy on intraocular pressure and ocular perfusion pressure\"?",
+      "multi_hop",
+      "exact"
+    ],
+    [
+      "How many patients took part in the LOTUS trial?",
+      "semantic",
+      "multi_hop"
+    ],
+    [
+      "How many patients took part in the SPARCS trial?",
+      "semantic",
+      "temporal"
+    ],
+    [
+      "How many patients took part in the COMPASS-XT trial?",
+      "semantic",
+      "unanswerable"
+    ],
+    [
+      "How many patients took part in the DIOPSYS-ND trial?",
+      "semantic",
+      "temporal"
+    ],
+    [
+      "How many patients took part in the ECLIPSE trial?",
+      "semantic",
+      "multi_hop"
+    ],
+    [
+      "How many patients took part in the AMCT trial?",
+      "semantic",
+      "temporal"
+    ],
+    [
+      "Did BAK-free travoprost lower IOP more than latanoprost in NCT01510145?",
+      "exact",
+      "contradiction"
+    ],
+    [
+      "How many patients were in the APOLLO study?",
+      "semantic",
+      "unanswerable"
+    ],
+    [
+      "Which treatment did group A receive first in the NCT01175902 crossover?",
+      "multi_hop",
+      "relationship"
+    ],
+    [
+      "Was NCT01175902 masked?",
+      "exact",
+      "relationship"
+    ],
+    [
+      "What was diastolic blood pressure at 8 am after 4 weeks of latanoprost in NCT01175902?",
+      "exact",
+      "unanswerable"
+    ],
+    [
+      "What was IOP at 8 am on latanoprost in the second treatment period of NCT01175902?",
+      "temporal",
+      "exact"
+    ],
+    [
+      "What was systolic blood pressure at 12 pm after 4 weeks of dorzolamide/timolol in NCT01175902?",
+      "exact",
+      "unanswerable"
+    ],
+    [
+      "What was the difference in IOP between dorzolamide/timolol and latanoprost in NCT01175902?",
+      "exact",
+      "relationship"
+    ]
+  ]
+}

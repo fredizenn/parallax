@@ -1,0 +1,128 @@
+{
+  "base_model": "cross-encoder/nli-MiniLM2-L6-H768",
+  "train_pairs": 8236,
+  "val_pairs": 754,
+  "args": {
+    "epochs": 2,
+    "lr": 2e-05,
+    "batch": 32,
+    "baseline": true,
+    "seed": 13
+  },
+  "bart_mnli": {
+    "accuracy": 0.3541,
+    "macro_f1": 0.3226,
+    "per_class_f1": {
+      "entailment": 0.0319,
+      "neutral": 0.3571,
+      "contradiction": 0.5786
+    },
+    "confusion (rows gold E/N/C, cols pred)": [
+      [
+        5,
+        283,
+        0
+      ],
+      [
+        19,
+        135,
+        133
+      ],
+      [
+        1,
+        51,
+        127
+      ]
+    ],
+    "n": 754,
+    "seconds": 42.7
+  },
+  "zero_shot": {
+    "accuracy": 0.374,
+    "macro_f1": 0.3011,
+    "per_class_f1": {
+      "entailment": 0.0137,
+      "neutral": 0.4767,
+      "contradiction": 0.4127
+    },
+    "confusion (rows gold E/N/C, cols pred)": [
+      [
+        2,
+        286,
+        0
+      ],
+      [
+        1,
+        215,
+        71
+      ],
+      [
+        0,
+        114,
+        65
+      ]
+    ],
+    "n": 754
+  },
+  "epochs": [
+    {
+      "accuracy": 0.9828,
+      "macro_f1": 0.9846,
+      "per_class_f1": {
+        "entailment": 0.9779,
+        "neutral": 0.9787,
+        "contradiction": 0.9972
+      },
+      "confusion (rows gold E/N/C, cols pred)": [
+        [
+          287,
+          1,
+          0
+        ],
+        [
+          11,
+          276,
+          0
+        ],
+        [
+          1,
+          0,
+          178
+        ]
+      ],
+      "n": 754,
+      "epoch": 1,
+      "train_loss": 0.2149
+    },
+    {
+      "accuracy": 0.992,
+      "macro_f1": 0.9927,
+      "per_class_f1": {
+        "entailment": 0.9896,
+        "neutral": 0.9912,
+        "contradiction": 0.9972
+      },
+      "confusion (rows gold E/N/C, cols pred)": [
+        [
+          286,
+          1,
+          1
+        ],
+        [
+          4,
+          283,
+          0
+        ],
+        [
+          0,
+          0,
+          179
+        ]
+      ],
+      "n": 754,
+      "epoch": 2,
+      "train_loss": 0.0453
+    }
+  ],
+  "train_seconds": 87.7
+}

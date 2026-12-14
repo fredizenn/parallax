@@ -67,9 +67,23 @@ def claim_statement(text: str, evidence: list) -> Statement:
     return Statement(text, doc_id="claim", trials=trials, drugs=drugs)
 
 
+MIN_WORDS = 3
+QUOTE_COVER = 0.8
+
+
 def verify(text: str, evidence: list, nli=None) -> Check:
+    """Holes found on DEV with Qwen 0.5B (15 Dec 00:14) and closed:
+    an empty "[4]" and the fragment "Retinal ischemia" were SUPPORTED by NLI; bare
+    numbers "20.6", "27" were SUPPORTED by rule (they match any equal value); a claim
+    quoting a paper title plus an invented conclusion was SUPPORTED by quote."""
+    if len(re.findall(r"[A-Za-z]+", text)) < MIN_WORDS:
+        return Check(UNSUPPORTED, "none", [], f"not a statement (fewer than {MIN_WORDS} words)")
     claim = claim_statement(text, evidence)
     ca = attributes_of(claim)
+    if ca.values and not (ca.quantity or ca.measure or ca.drugs or ca.clock or ca.period
+                          or ca.durations or ca.trials or ca.population):
+        return Check(UNSUPPORTED, "rule", [], "value without what it measures (no quantity, measure, "
+                                              "group, timepoint, period or trial)")
     if ca.values:
         kept = [s for s in focus(evidence, text) if attributes_of(s).values]
         agree, conflict = [], []
@@ -84,8 +98,10 @@ def verify(text: str, evidence: list, nli=None) -> Check:
         if conflict:
             return Check(CONTRADICTED, "rule", [s for s, _ in conflict], conflict[0][1])
         return Check(UNSUPPORTED, "rule", [], f"no evidence span with the same scope ({len(kept)} kept)")
-    quoted = [s for s in evidence if claim_text(s) == text
-              or (len(s.text) >= 8 and _N.sub("", s.text).strip().rstrip(".") in text)]
+    def covers(s) -> bool:
+        span = _N.sub("", s.text).strip().rstrip(".")
+        return len(span) >= 8 and span in text and len(span) >= QUOTE_COVER * len(text.rstrip("."))
+    quoted = [s for s in evidence if claim_text(s) == text or covers(s)]
     if quoted:          # an extractive claim (template) quotes its span word for word
         return Check(SUPPORTED, "quote", quoted[:1], "claim quotes the evidence span")
     if nli is None:

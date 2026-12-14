@@ -85,3 +85,28 @@ def test_value_question_sends_no_text_pairs_to_nli():
     fake = lambda p, h: calls.append(1) or {"entailment": 0.1, "neutral": 0.1, "contradiction": 0.8}
     examine(ev, Q, nli=fake)
     assert calls == []
+
+
+# ---------------------------------------------------------------- holes found with Qwen 0.5B on dev (00:14)
+def test_empty_and_fragment_statements_are_not_claims():
+    _, ev = _evidence()
+    assert verify("", ev).verdict == UNSUPPORTED
+    assert verify("Retinal ischemia", ev).verdict == UNSUPPORTED
+
+
+def test_bare_number_is_unsupported():
+    _, ev = _evidence()
+    assert verify("74.77", ev).verdict == UNSUPPORTED                    # not a statement
+    chk = verify("The value was 74.77", ev)                               # words, but no scope
+    assert chk.verdict == UNSUPPORTED and "without what it measures" in chk.note
+
+
+def test_quote_must_cover_most_of_the_claim():
+    from parallax.reasoning.evidence import Statement
+    title = Statement("Bimatoprost 0.03%/timolol 0.5% preservative-free versus Ganfort for glaucoma",
+                      doc_id="pmc:PMC1", trials=frozenset({"NCT01175902"}))
+    padded = ('The primary outcome of the trial reported in "Bimatoprost 0.03%/timolol 0.5% preservative-free '
+              'versus Ganfort for glaucoma" was that it showed no significant difference in efficacy and safety')
+    assert verify(padded, [title]).verdict == UNSUPPORTED
+    assert verify("PMC1: Bimatoprost 0.03%/timolol 0.5% preservative-free versus Ganfort for glaucoma",
+                  [title]).verdict == SUPPORTED

@@ -1,0 +1,254 @@
+{
+  "n": 50,
+  "abstention_correct_on_unanswerable": [
+    0.6,
+    0.2,
+    1.0
+  ],
+  "answered_when_answerable": [
+    0.9777777777777777,
+    0.9333333333333333,
+    1.0
+  ],
+  "gold_value_recall": [
+    0.4568253968253968,
+    0.28888888888888886,
+    0.6223809523809524
+  ],
+  "gold_doc_cited": [
+    0.9333333333333333,
+    0.8444444444444444,
+    1.0
+  ],
+  "median_ms": 120.2519500075141,
+  "verifier_perturbed_caught": {
+    "value": "37/51",
+    "group": "15/26",
+    "timepoint": "13/15"
+  },
+  "verifier_originals_wrongly_rejected": "0/89",
+  "hard_negatives": [
+    {
+      "id": "HN-02a",
+      "labels": [
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING"
+      ],
+      "gold_labels": [
+        "SUPPORTED",
+        "APPARENT"
+      ],
+      "abstained": false
+    },
+    {
+      "id": "HN-02b",
+      "labels": [
+        "SUPPORTED",
+        "SUPPORTED",
+        "SUPPORTED"
+      ],
+      "gold_labels": [
+        "SUPPORTED",
+        "APPARENT"
+      ],
+      "abstained": false
+    },
+    {
+      "id": "HN-03",
+      "labels": [
+        "APPARENT/PERIOD",
+        "APPARENT/PERIOD"
+      ],
+      "gold_labels": [
+        "SUPPORTED",
+        "INFERENCE"
+      ],
+      "abstained": false
+    },
+    {
+      "id": "HN-04",
+      "labels": [
+        "SUPPORTED",
+        "SUPPORTED",
+        "SUPPORTED"
+      ],
+      "gold_labels": [
+        "SUPPORTED"
+      ],
+      "abstained": false
+    },
+    {
+      "id": "HN-05",
+      "labels": [
+        "SUPPORTED",
+        "SUPPORTED",
+        "SUPPORTED",
+        "APPARENT/PERIOD",
+        "APPARENT/PERIOD"
+      ],
+      "gold_labels": [
+        "SUPPORTED",
+        "APPARENT"
+      ],
+      "abstained": false
+    },
+    {
+      "id": "HN-08a",
+      "labels": [
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING"
+      ],
+      "gold_labels": [
+        "SUPPORTED",
+        "APPARENT"
+      ],
+      "abstained": false
+    },
+    {
+      "id": "HN-08b",
+      "labels": [
+        "CONFLICTING",
+        "CONFLICTING"
+      ],
+      "gold_labels": [
+        "SUPPORTED",
+        "APPARENT"
+      ],
+      "abstained": false
+    },
+    {
+      "id": "HN-09",
+      "labels": [
+        "CONFLICTING",
+        "CONFLICTING"
+      ],
+      "gold_labels": [
+        "CONFLICTING"
+      ],
+      "abstained": false
+    },
+    {
+      "id": "HN-10",
+      "labels": [
+        "CONFLICTING",
+        "CONFLICTING",
+        "SUPPORTED"
+      ],
+      "gold_labels": [
+        "CONFLICTING"
+      ],
+      "abstained": false
+    },
+    {
+      "id": "HN-11",
+      "labels": [
+        "SUPPORTED"
+      ],
+      "gold_labels": [
+        "CONFLICTING",
+        "INFERENCE"
+      ],
+      "abstained": false
+    },
+    {
+      "id": "HN-12",
+      "labels": [
+        "SUPPORTED"
+      ],
+      "gold_labels": [
+        "SUPPORTED",
+        "APPARENT"
+      ],
+      "abstained": false
+    },
+    {
+      "id": "HN-13",
+      "labels": [
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING"
+      ],
+      "gold_labels": [
+        "CONFLICTING"
+      ],
+      "abstained": false
+    },
+    {
+      "id": "HN-14",
+      "labels": [
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING",
+        "CONFLICTING",
+        "SUPPORTED",
+        "SUPPORTED",
+        "SUPPORTED",
+        "SUPPORTED",
+        "SUPPORTED",
+        "SUPPORTED"
+      ],
+      "gold_labels": [
+        "INFERENCE"
+      ],
+      "abstained": false
+    }
+  ],
+  "qwen": {
+    "3": {
+      "statements": 95,
+      "kept": 42,
+      "kept_share": 0.4421052631578947,
+      "value_recall": [
+        0.29901477832512313,
+        0.14729064039408868,
+        0.4600985221674877
+      ],
+      "median_ms": 1243.353149999166,
+      "median_prompt_tokens": 261.0,
+      "median_tokens_per_s": 44.40697353169051
+    },
+    "6": {
+      "statements": 109,
+      "kept": 45,
+      "kept_share": 0.41284403669724773,
+      "value_recall": [
+        0.30886699507389165,
+        0.15714285714285714,
+        0.47783251231527096
+      ],
+      "median_ms": 1213.9924000075553,
+      "median_prompt_tokens": 311.5,
+      "median_tokens_per_s": 45.14282320613755
+    },
+    "10": {
+      "statements": 107,
+      "kept": 36,
+      "kept_share": 0.3364485981308411,
+      "value_recall": [
+        0.30886699507389165,
+        0.15714285714285714,
+        0.47783251231527096
+      ],
+      "median_ms": 1129.1655999957584,
+      "median_prompt_tokens": 311.5,
+      "median_tokens_per_s": 44.600173591600594
+    }
+  }
+}
