@@ -41,6 +41,21 @@ class Step:
     doc_ids: tuple = ()
 
 
+# Questions answered by a fixed registry field: (question pattern, section path/name pattern).
+# The section is added to the evidence directly (a lookup, recorded as a step), because
+# a search for "primary outcome" also matches "primary open-angle glaucoma" (smoke 23:25).
+FIELD_ROUTES = (
+    (re.compile(r"primary outcome", re.I), re.compile(r"primaryOutcomes|primary outcome", re.I)),
+    (re.compile(r"secondary outcome", re.I), re.compile(r"secondaryOutcomes|secondary outcome", re.I)),
+    (re.compile(r"\bstart|\bbegan\b|\bcomplet", re.I), re.compile(r"statusModule|status and dates", re.I)),
+    (re.compile(r"enrol|how many (?:patients|participants|subjects)|took part|sample size", re.I),
+     re.compile(r"designModule|\bdesign\b|enrollment", re.I)),
+    (re.compile(r"mask|blind", re.I), re.compile(r"designModule|\bdesign\b|masking", re.I)),
+    (re.compile(r"(?:drugs?|treatments?|interventions?|arms?) (?:were |was )?(?:compared|tested|used)", re.I),
+     re.compile(r"armsInterventionsModule|arms|interventions", re.I)),
+)
+
+
 @dataclass
 class Plan:
     query: str
@@ -49,6 +64,7 @@ class Plan:
     doc_ids: tuple = ()                       # documents the evidence comes from
     chunks: list = field(default_factory=list)  # (doc_id, Chunk) for E
     steps: list = field(default_factory=list)
+    fields: set = field(default_factory=set)     # (doc_id, section_idx) added by a field route
 
     def summary(self) -> str:
         lines = [f"query type: {self.query_type} · anchors: {', '.join(self.anchors) or 'none'}"]
@@ -166,7 +182,32 @@ def decompose(store, query: str, exclude: frozenset = frozenset(), per_doc: int 
     chunks, s3 = retrieve_per_source(store, sub, doc_ids, per_doc)
     plan.steps.append(s3)
     plan.chunks = chunks
+    add_field_sections(store, plan)
     return plan
+
+
+def add_field_sections(store, plan: Plan) -> None:
+    """Step 3b: registry sections that answer the question type directly."""
+    sec_rx = [srx for qrx, srx in FIELD_ROUTES if qrx.search(plan.query)]
+    if not sec_rx:
+        return
+    docs = _docs(store)
+    have = {(d, c.section_idx, c.start) for d, c in plan.chunks}
+    added = []
+    for did in plan.doc_ids:
+        if not did.startswith("ctgov:"):
+            continue
+        for c in _chunks_of(store, did):
+            sec = docs[did].sections[c.section_idx]
+            label = f"{getattr(sec, 'path', '') or ''} {sec.name}"
+            if any(rx.search(label) for rx in sec_rx):
+                plan.fields.add((did, c.section_idx))
+                if (did, c.section_idx, c.start) not in have:
+                    plan.chunks.append((did, c))
+                    have.add((did, c.section_idx, c.start))
+                    added.append(sec.name)
+    names = sorted(set(added)) or ["already retrieved"]
+    plan.steps.append(Step("field", f"registry field lookup for this question type: {', '.join(names)}"))
 
 
 # --------------------------------------------------------------------------- combine with E
@@ -179,10 +220,10 @@ def statements_of(store, plan: Plan) -> list:
     return out
 
 
-def investigate(store, query: str, nli=None, exclude: frozenset = frozenset()):
+def investigate(store, query: str, nli=None, exclude: frozenset = frozenset(), per_doc: int = 30):
     """D then E: returns (plan, EvidenceReport)."""
     from parallax.reasoning.evidence import examine
-    plan = decompose(store, query, exclude)
+    plan = decompose(store, query, exclude, per_doc)
     missing = [] if plan.doc_ids else ["No document linked to the question's trial was found."]
     report = examine(statements_of(store, plan), query, nli=nli, missing=missing)
     plan.steps.append(Step("combine", f"{len(plan.chunks)} chunks from {len(plan.doc_ids)} documents -> E"))

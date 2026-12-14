@@ -329,6 +329,8 @@ _NOT_VALUES = re.compile(
     r"|\b\d+(?:\.\d+)?\s*%\s*CI\b"
     r"|\b[pP]\s*[=<>≤]\s*0?\.\d+"
     r"|\[\d+(?:\s*[,\u2013-]\s*\d+)*\]"                # citations "[12,13]"
+    r"|\b(?:Tables?|Fig(?:ure)?s?)\.?\s*S?\d+(?:\s*(?:and|,)\s*S?\d+)*"   # "Table 3", "Tables 5 and 6"
+    r"|\b\d+/\d+\b"                                     # fractions in formulas "1/3", "20/30" (Snellen)
     r"|\b\d{1,2}\.(?=\s+[a-z])|\(\d{1,2}\)(?=\s+[a-z])"   # list numbers "1. age", "(1) an age"
     r"|\bArm\s*\d+\b|\bgroup\s*[A-Z]\b|\b[12][- ]sided\b",
     re.I,
@@ -703,7 +705,8 @@ def examine(statements: Iterable[Statement], query: str, nli: NLIFn | None = Non
     * Values: every pair of kept statements, decided by rule. No topic gate
       (min_topic = 0): after ``focus`` the query defines the topic (smoke run
       21:32: the token-overlap gate blocked every registry-vs-paper cell pair).
-    * NLI (if given): only among the ``nli_candidates`` statements that share the
+    * NLI (if given, and only if the query asks no value: for value questions NLI
+      on method sentences produced false contradictions): only among the ``nli_candidates`` statements that share the
       most content words with the query, so a text-only query (HN-09 "masked?")
       costs at most 20*19/2 = 190 NLI calls, not one per pair of 600 statements.
     """
@@ -718,7 +721,7 @@ def examine(statements: Iterable[Statement], query: str, nli: NLIFn | None = Non
         results = [s for s in kept if s.kind == "table" or "\u00b1" in s.text]
         for p in cross_check(results, nli=None, min_topic=0.0):
             by_key[(p.a.ref(), p.b.ref())] = p
-    if nli is not None:
+    if nli is not None and not (q.quantity or q.measure):   # value questions: numbers decide (smoke 23:33)
         scored = sorted(((query_overlap(query, f"{s.context} {s.text}"), i, s) for i, s in enumerate(kept)),
                         key=lambda t: (-t[0], t[1]))
         cands = [s for score, _, s in scored[:nli_candidates] if score > 0]

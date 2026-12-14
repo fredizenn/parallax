@@ -490,3 +490,8 @@ def test_p_value_rows_are_skipped():
     text = "Table 3: Systolic BP and diastolic BP. | P Value\u00b0: 0.556 / 0.949"
     doc, chunk, _ = _table_doc(text)
     assert statements_from_chunk(doc, chunk) == []
+
+
+def test_table_and_figure_numbers_are_not_values():
+    assert extract_values("In NCT01175902 (PMC4710520, Table 3), diastolic: 79.77 \u00b1 10.59.")[0].raw == "79.77"
+    assert extract_values("no difference at all time points (Tables 5 and 6; Fig 4)") == ()
