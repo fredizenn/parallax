@@ -1,8 +1,10 @@
 """Component A end to end: parse -> entities -> link review -> relation graph -> save.
 
 Run:  python -m scripts.build_corpus
-Writes data/processed/corpus.pkl (documents + graph + gazetteer) for B and the app.
+Writes data/processed/corpus.pkl (documents + graph + gazetteer) for B and the app,
+and results/gazetteer_audit.json (registry forms rejected / kept as synonyms, D20 revised).
 """
+import json
 import pickle
 from collections import Counter
 from pathlib import Path
@@ -16,6 +18,7 @@ from parallax.processing.relations import apply_link_review, build_graph, load_l
 RAW = Path("data/raw")
 LINK_REVIEW = Path("data/feasibility/link_review_labelled.csv")
 OUT = Path("data/processed/corpus.pkl")
+AUDIT = Path("results/gazetteer_audit.json")
 SEEDS = ["latanoprost", "latanoprostene bunod", "travoprost", "bimatoprost", "tafluprost", "timolol",
          "brimonidine", "dorzolamide", "brinzolamide", "netarsudil", "omidenepag"]
 
@@ -30,6 +33,17 @@ def main():
     gaz = build_gazetteer(SEEDS, registry, openfda_dir)
     print(f"gazetteer: {len(gaz.norm)} surface forms, by source:",
           Counter(s.split(":")[0] for s in gaz.source.values()))
+    print(f"registry forms rejected (no known drug, or stop-list): {len(gaz.rejected)}")
+    print(f"registry synonyms kept by rule (c) -- AUDIT THESE ({len(gaz.synonyms)}):")
+    for form, canonical in sorted(gaz.synonyms.items()):
+        print(f"  {form!r:50} -> {canonical}")
+    AUDIT.parent.mkdir(parents=True, exist_ok=True)
+    AUDIT.write_text(json.dumps({"rejected": dict(sorted(gaz.rejected.items())),
+                                 "synonyms": dict(sorted(gaz.synonyms.items()))}, indent=1),
+                     encoding="utf-8")
+    print(f"audit -> {AUDIT}")
+    odd = sorted({v for v in gaz.norm.values() if " " in v or "," in v})
+    print(f"norms that are not plain generics or codes -- AUDIT THESE ({len(odd)}):", odd)
 
     docs = registry + papers + labels
     for d in docs:

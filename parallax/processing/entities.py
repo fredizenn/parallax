@@ -24,6 +24,9 @@ class Gazetteer:
     """surface form (lower case) -> canonical generic name, plus where it came from."""
     norm: dict[str, str] = field(default_factory=dict)
     source: dict[str, str] = field(default_factory=dict)
+    # Audit trail for registry forms (D20 revised, failure log F-ENT):
+    rejected: dict[str, str] = field(default_factory=dict)   # form -> registry doc that listed it
+    synonyms: dict[str, str] = field(default_factory=dict)   # forms kept by rule (c) -> canonical
 
     def add(self, surface: str, canonical: str, source: str) -> None:
         s = _clean_name(surface)
@@ -47,7 +50,8 @@ _CONC = re.compile(r"\d+(?:\.\d+)?\s?(?:%|mg/ml|mg|µg|μg|mcg)", re.I)
 
 
 def _clean_name(name: str) -> str:
-    """'Timolol Maleate 0.5% Ophthalmic Solution' -> 'timolol'."""
+    """'Timolol Maleate 0.5% Ophthalmic Solution' -> 'timolol'; 'Xalatan®' -> 'xalatan'."""
+    name = re.sub(r"[®™©]", "", name)              # trademark signs split one brand into several forms (F-18)
     name = _CONC.sub(" ", name)
     name = _DOSE_WORDS.sub(" ", name)
     name = re.sub(r"\s*/\s*", "/", name)          # "dorzolamide / timolol" -> "dorzolamide/timolol"
@@ -57,13 +61,65 @@ def _clean_name(name: str) -> str:
 
 NON_DRUGS = {"placebo", "vehicle", "artificial tears", "saline", "lubricant", "no treatment"}
 
+# Registry free text is not a controlled vocabulary (failure log: "glaucoma", "drops",
+# "group" were entered as drug names). A registry form must pass one of three rules:
+#   (a) it contains a KNOWN generic (the 11 seed generics) as a whole word
+#   (b) it is a product code: letters then digits ("ar-13324", "de-117")
+#   (c) it is listed as a synonym in an intervention that passes (a) or (b),
+#       and it is not on this stop-list. Every (c) form is printed for audit.
+REGISTRY_STOP = {"group", "control", "fixed combination", "combination", "standard of care",
+                 "treatment", "drops", "glaucoma", "oral",
+                 # added from the rule-(c) audit of 14 Dec: generic, a drug class, or mapped wrongly
+                 "glaucoma drops", "habitual prostaglandin monotherapy", "prostaglandin analogue",
+                 "rho-kinase inhibitor", "timol", "gen teal mild"}
+_PRODUCT_CODE = re.compile(r"[a-z]{1,5}-?\d{2,6}[a-z]?")
+
+
+def _known_generic_pattern(g: Gazetteer) -> re.Pattern | None:
+    """Whole-word pattern for the known generics = the seed list (the 11 target generics).
+    openFDA generic names are NOT used: they carry salts, dosage forms and typos
+    ('timolol forming', 'travoprost usp', 'tafluprost opthalmic'), which then counted
+    as generics of their own and were never reduced (F-19). openFDA was fetched for
+    the seed generics only (D19), so every openFDA name contains one of them.
+    Without seeds (unit tests), fall back to openFDA generics."""
+    sources = ("seed",) if any(v == "seed" for v in g.source.values()) else ("openfda",)
+    parts = {p.strip() for s, c in g.norm.items() if g.source[s] in sources
+             for p in re.split(r"[/,;]", c) if p.strip()}   # openFDA lists combos with commas (F-18)
+    if not parts:
+        return None
+    alternation = "|".join(re.escape(p) for p in sorted(parts, key=len, reverse=True))
+    return re.compile(rf"\b(?:{alternation})\b")
+
+
+_KEEP_OWN_NORM = re.compile(r"\b(vehicle|placebo)\b")
+
+
+def _reduce_to_generics(name: str, known: re.Pattern | None) -> str:
+    """Norm = the known generics a name contains, sorted and joined with '/' (F-18):
+    'latanoprost (xalatan' -> 'latanoprost'; 'fixed combination of brimonidine timolol'
+    -> 'brimonidine/timolol'. Names with no known generic (product codes) stay as they are.
+    A vehicle or placebo is not the drug it carries: 'latanoprost vehicle' keeps its own norm."""
+    if known is None or _KEEP_OWN_NORM.search(name):
+        return name
+    found = sorted({m.group() for m in known.finditer(name)})
+    return "/".join(found) if found else name
+
+
+def _names_a_drug(form: str, known: re.Pattern | None) -> bool:
+    """Rules (a) and (b) on a cleaned form."""
+    return bool(_PRODUCT_CODE.fullmatch(form) or (known is not None and known.search(form)))
+
 
 def build_gazetteer(seed_generics: list[str], registry_docs: list[Document] = (),
                     openfda_dir: str | Path | None = None) -> Gazetteer:
     """Three sources, in priority order:
     1. seed generics (the feasibility target list): each maps to itself
     2. openFDA labels: every brand_name maps to its generic_name
-    3. registry interventions: name and otherNames map to the intervention name
+    3. registry interventions, filtered by rules (a)-(c) above.
+    Every norm is then reduced to the known generics it names (F-18), so brand,
+    salt, dosing and combination spellings of one drug share one norm. A registry
+    intervention's norm is the union of known generics over all its drug names
+    (so "AR-13324" listed with "Netarsudil" -> netarsudil), else its first anchor.
     """
     g = Gazetteer()
     for name in seed_generics:
@@ -83,19 +139,42 @@ def build_gazetteer(seed_generics: list[str], registry_docs: list[Document] = ()
                 for brand in ofda.get("brand_name", []):
                     g.add(brand, generic, "openfda")
 
+    known = _known_generic_pattern(g)   # built BEFORE registry forms, so they cannot vouch for themselves
+    for s_ in g.norm:                   # one spelling per combination: 'brinzolamide/brimonidine' -> sorted
+        g.norm[s_] = _reduce_to_generics(g.norm[s_], known)
     for d in registry_docs:
         for iv in d.meta.get("interventions", []):
             if iv.get("type") not in ("DRUG", "COMBINATION_PRODUCT", "BIOLOGICAL"):
                 continue
-            canonical = iv.get("name", "")
-            if _clean_name(canonical) in NON_DRUGS:
+            forms = [_clean_name(n) for n in [iv.get("name", "")] + list(iv.get("other_names", []))]
+            forms = [f for f in forms if f and f not in NON_DRUGS]
+            anchors = [f for f in forms if _names_a_drug(f, known)]
+            src = f"registry:{d.doc_id}"
+            if not anchors:                       # no known drug anywhere: reject every form
+                for f in forms:
+                    g.rejected.setdefault(f, d.doc_id)
                 continue
-            g.add(canonical, canonical, f"registry:{d.doc_id}")
-            for other in iv.get("other_names", []):
-                g.add(other, canonical, f"registry:{d.doc_id}")
+            # Norm = UNION of known generics over all the intervention's drug names: PRO-122
+            # lists "timolol 0.5%", "brimonidine 0.2%", "dorzolamide 2%" as separate names (F-18).
+            # A vehicle/placebo intervention keeps its own name (it is not the drug it carries).
+            own = [a for a in anchors if _KEEP_OWN_NORM.search(a)]
+            found = sorted({m.group() for a in anchors for m in known.finditer(a)}) if known else []
+            canonical = own[0] if own else ("/".join(found) if found else anchors[0])
+            for f in forms:
+                if _names_a_drug(f, known):       # rules (a), (b)
+                    g.add(f, canonical, src)
+                elif f in REGISTRY_STOP:
+                    g.rejected.setdefault(f, d.doc_id)
+                else:                             # rule (c): synonym of a real drug
+                    is_new = f not in g.norm
+                    g.add(f, canonical, src)
+                    if is_new and f in g.norm:
+                        g.synonyms[f] = g.norm[f]
     for nd in NON_DRUGS:
         g.norm.pop(nd, None)
         g.source.pop(nd, None)
+    for f in [f for f in g.rejected if f in g.norm]:   # rejected in one record, kept in another
+        del g.rejected[f]
     return g
 
 
