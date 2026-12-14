@@ -1,0 +1,93 @@
+{
+  "source_type": {
+    "n": 634,
+    "counts": {
+      "registry": 362,
+      "label": 184,
+      "paper": 88
+    },
+    "folds": 5,
+    "accuracy": 0.9889589905362776,
+    "macro_f1": 0.9848574757678757,
+    "baseline_accuracy": 0.5709779179810726,
+    "baseline_macro_f1": 0.2423025435073628,
+    "classes": [
+      "label",
+      "paper",
+      "registry"
+    ],
+    "confusion": [
+      [
+        183,
+        0,
+        1
+      ],
+      [
+        0,
+        88,
+        0
+      ],
+      [
+        0,
+        6,
+        356
+      ]
+    ]
+  },
+  "paper_type": {
+    "n": 88,
+    "counts": {
+      "other": 5,
+      "research": 79,
+      "review": 4
+    },
+    "folds": 4,
+    "accuracy": 0.8977272727272727,
+    "macro_f1": 0.3153692614770459,
+    "baseline_accuracy": 0.8977272727272727,
+    "baseline_macro_f1": 0.3153692614770459,
+    "classes": [
+      "other",
+      "research",
+      "review"
+    ],
+    "confusion": [
+      [
+        0,
+        5,
+        0
+      ],
+      [
+        0,
+        79,
+        0
+      ],
+      [
+        0,
+        4,
+        0
+      ]
+    ]
+  },
+  "paper_role_rule": {
+    "agree": 29,
+    "n": 32,
+    "disagreements": [
+      [
+        "pmc:PMC12579060",
+        "main",
+        "secondary"
+      ],
+      [
+        "pmc:PMC5718619",
+        "secondary",
+        "main"
+      ],
+      [
+        "pmc:PMC8544558",
+        "secondary",
+        "main"
+      ]
+    ]
+  }
+}
