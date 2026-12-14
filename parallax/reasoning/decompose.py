@@ -103,6 +103,7 @@ def find_anchors(store, query: str, exclude: frozenset = frozenset(), mode: str 
     if ncts:
         return ncts, Step("anchor", f"trial id in the query: {', '.join(ncts)}")
     pmcs = [f"pmc:{m.upper()}" for m in PMC.findall(query)]
+    pmcs += [did for did in docs if ":upload-" in did and did.split(":", 1)[1].lower() in query.lower()]
     for pid in pmcs:
         if pid in docs and pid not in exclude:
             subj = tuple(sorted(getattr(docs[pid], "subject_nct_ids", ()) or ()))
@@ -134,7 +135,8 @@ def linked_docs(store, anchors: tuple, exclude: frozenset = frozenset()):
         if reg in docs and reg not in exclude:
             found.append(reg)
         for did, d in docs.items():
-            if did.startswith("pmc:") and did not in exclude and nct in (getattr(d, "subject_nct_ids", ()) or ()):
+            if not did.startswith("ctgov:") and did not in exclude \
+                    and nct in (getattr(d, "subject_nct_ids", ()) or ()):      # papers and uploads
                 found.append(did)
     found = tuple(dict.fromkeys(found))
     roles = []
