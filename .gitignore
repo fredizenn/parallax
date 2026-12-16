@@ -19,3 +19,9 @@ models/
 .idea/
 Thumbs.db
 .DS_Store
+# generated, never committed
+data/raw/
+data/processed/
+data/index/
+data/nli/
+models/
