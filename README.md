@@ -162,6 +162,7 @@ training/            NLI pairs, NLI fine-tuning, intent training
 experiments/         run_eval.py
 app/                 streamlit_app.py
 eval/                queries, gold answers, hash, annotation rules
+dataset/             id lists of the 634 corpus documents, manifest
 tests/               202 tests with small real fixtures
 results/             metrics and per-query outputs
 data/, models/       generated, not committed
@@ -178,6 +179,8 @@ data/, models/       generated, not committed
 | openFDA drug labels | Public API: https://open.fda.gov/apis/drug/label/ |
 
 Raw data is not redistributed in this repository; the scripts above fetch it. The corpus used in the report is a snapshot from 11–14 December 2026, so a later fetch may return slightly different records. Personal contact data in the sources is never parsed.
+
+The exact document set is listed in `dataset/`: `registry_nct_ids.txt` (362), `pmc_ids.txt` (88) and `openfda_label_ids.txt` (184), with `manifest.json` giving the counts and the API address for fetching each id. The lists are regenerated from the corpus with `python -m scripts.export_ids`.
 
 ---
 
