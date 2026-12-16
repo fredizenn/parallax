@@ -1,0 +1,22 @@
+{
+  "snapshot": "11-14 December 2026",
+  "exported": "2026-12-16",
+  "documents": 634,
+  "sources": {
+    "ctgov": {
+      "file": "registry_nct_ids.txt",
+      "count": 362,
+      "fetch_one": "https://clinicaltrials.gov/api/v2/studies/{id}"
+    },
+    "pmc": {
+      "file": "pmc_ids.txt",
+      "count": 88,
+      "fetch_one": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id={id} (digits after PMC)"
+    },
+    "openfda": {
+      "file": "openfda_label_ids.txt",
+      "count": 184,
+      "fetch_one": "https://api.fda.gov/drug/label.json?search=id:\"{id}\""
+    }
+  }
+}
