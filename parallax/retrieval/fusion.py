@@ -1,7 +1,7 @@
 """Combining retrievers.
 
 Baselines
-- Linear (the course MiniHackathon design): min-max normalise each score list,
+- Linear: min-max normalise each score list,
   then s = α · s_bm25 + (1 − α) · s_dense with a fixed α = 0.5.
 - RRF, reciprocal rank fusion: score(c) = Σ_r w_r / (k + rank_r(c)), k = 60,
   all w_r = 1. Uses ranks only, so retrievers with incomparable score scales

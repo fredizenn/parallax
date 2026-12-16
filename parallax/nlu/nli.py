@@ -1,6 +1,6 @@
 """C: NLI models behind one interface, used by E as ``nli(premise, hypothesis)``.
 
-* Baseline: facebook/bart-large-mnli (the course MiniHackathon model, D7).
+* Baseline: facebook/bart-large-mnli.
 * Fine-tuned: the checkpoint from training/finetune_nli.py (same interface).
 
 Returns {"entailment": p, "neutral": p, "contradiction": p}. Results are cached:
